@@ -1,0 +1,32 @@
+<h2>Daftar Penyerahan Tugas</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Link Tugas</th>
+        <th>Dikirim Pada</th>
+        <th>Nilai</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for d in data %}
+    <tr>
+        <td><a href="{{ d['url'] }}" target="_blank">Buka</a></td>
+        <td>{{ d['created_at'].strftime('%d-%m-%Y') }}</td>
+        <td>{{ d['penilaian'] if d['penilaian'] is not none else "-" }}</td>
+        <td>
+            {% if d['penilaian'] is none %}
+                <a href="{{ url_for('beri_edit_nilai', id_penyerahan=d['id']) }}">
+                    <button>Tambah Nilai</button>
+                </a>
+            {% else %}
+                <a href="{{ url_for('beri_edit_nilai', id_penyerahan=d['id']) }}">
+                    <button>Edit</button>
+                </a>
+            {% endif %}
+            <a href="{{ url_for('hapus_nilai', id_penyerahan=d['id']) }}" onclick="return confirm('Yakin ingin hapus?')">
+                <button>Hapus</button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>

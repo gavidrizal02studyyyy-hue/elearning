@@ -1,0 +1,25 @@
+<h2>Daftar Penyerahan Tugas</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Link Tugas</th>
+        <th>Dikirim Pada</th>
+        <th>Nilai</th>
+        <th>Aksi</th>
+    </tr>
+
+    {% for d in data %}
+    <tr>
+        <td><a href="{{ d['url'] }}" target="_blank">Buka</a></td>
+        <!-- Tampilkan tanggal dan tahun sesuai server -->
+        <td>{{ d['created_at'].strftime('%d-%m-%Y') }}</td>
+        <td>{{ d['penilaian'] if d['penilaian'] is not none else "-" }}</td>
+        <td>
+            <form method="POST" action="{{ url_for('beri_nilai', id_penyerahan=d['id']) }}">
+                <input type="number" name="nilai" min="0" max="100" required>
+                <button>Nilai</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>

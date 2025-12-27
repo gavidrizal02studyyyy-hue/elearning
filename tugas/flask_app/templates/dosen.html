@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Dosen</title>
+</head>
+<body>
+
+<h2>Dashboard Dosen</h2>
+
+<a href="{{ url_for('tambah_tugas') }}">
+    <button>+ Kirim Tugas</button>
+</a>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Nama Tugas</th>
+        <th>Mata Kuliah</th>
+        <th>Batas</th>
+        <th>Aksi Dosen</th>
+    </tr>
+
+    {% for t in tugas %}
+    <tr>
+        <td>{{ t['nama_tugas'] }}</td>
+        <td>{{ t['nama_matakuliah'] }}</td>
+        <td>{{ t['batas_tugas'] }}</td>
+        <td>
+            <a href="{{ url_for('lihat_penyerahan', id_tugas=t['id']) }}">Penyerahan</a> |
+            <a href="{{ url_for('edit_tugas', id_tugas=t['id']) }}">Edit</a> |
+            <a href="{{ url_for('hapus_tugas', id_tugas=t['id']) }}"
+               onclick="return confirm('Yakin hapus?')">Hapus</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/siswa">→ Masuk sebagai Siswa</a>
+
+</body>
+</html>

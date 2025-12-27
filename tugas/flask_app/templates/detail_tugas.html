@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Detail Tugas</title>
+</head>
+<body>
+
+<h2>{{ tugas.nama_tugas }}</h2>
+
+<p><b>Mata Kuliah:</b> {{ tugas.nama_matakuliah }}</p>
+<p><b>Deskripsi:</b> {{ tugas.deskripsi }}</p>
+<p><b>Batas Pengumpulan:</b> {{ tugas.batas_tugas }}</p>
+
+<a href="/uploads/{{ tugas.upload_tugas }}" download>
+    📄 Download Tugas
+</a>
+
+<hr>
+
+<!-- 🔔 PESAN FLASH -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <p style="color:
+        {% if category == 'error' %}red{% else %}green{% endif %};">
+      {{ message }}
+    </p>
+  {% endfor %}
+{% endwith %}
+
+<h3>Kumpulkan Tugas</h3>
+
+{% if now > batas_tugas %}
+    <p style="color:red;">⛔ Batas pengumpulan sudah lewat</p>
+{% else %}
+    <form method="POST"
+          action="{{ url_for('kumpul_tugas', id_tugas=tugas.id) }}"
+          enctype="multipart/form-data">
+
+        <input type="file" name="file_jawaban" required>
+        <br><br>
+        <button type="submit">Kumpulkan</button>
+    </form>
+{% endif %}
+
+
+</body>
+</html>

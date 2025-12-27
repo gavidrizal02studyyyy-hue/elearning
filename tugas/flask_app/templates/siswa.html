@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Siswa</title>
+</head>
+<body>
+
+<h2>Dashboard Siswa</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Nama Tugas</th>
+        <th>Mata Kuliah</th>
+        <th>Batas</th>
+        <th>Aksi Siswa</th>
+    </tr>
+
+    {% for t in tugas %}
+    <tr>
+        <td>{{ t['nama_tugas'] }}</td>
+        <td>{{ t['nama_matakuliah'] }}</td>
+        <td>{{ t['batas_tugas'] }}</td>
+        <td>
+            <a href="{{ url_for('detail_tugas', id=t['id']) }}">
+                Lihat & Kumpul
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/dosen">→ Masuk sebagai Dosen</a>
+
+</body>
+</html>

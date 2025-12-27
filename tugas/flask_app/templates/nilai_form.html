@@ -1,0 +1,6 @@
+<h2>Beri/Edit Nilai</h2>
+<form method="POST">
+    <input type="hidden" name="id_tugas" value="{{ id_tugas }}">
+    <input type="number" name="nilai" min="0" max="100" required value="{{ nilai_lama }}">
+    <button type="submit">Simpan</button>
+</form>
